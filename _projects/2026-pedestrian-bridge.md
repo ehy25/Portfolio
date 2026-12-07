@@ -11,13 +11,13 @@ This project designs a lightweight and planar pin-jointed pedestrian truss bridg
 
 ## Proposed Geometry and Engineering Drawing
 
-![Dimensioned truss geometry](/assets/images/TrussDiagram.png)
+![]({{ '/assets/images/TrussDiagram.png' | relative_url }})
 
-A trapezoidal Pratt truss design was chosen based on the fact that it has a maximum allowable height of 3 m which helps minimize the chord forces while still keeping the internal diagonals in tension. Horizontal and vertical members have lengths of 3 m, while diagonal members have lengths of 4.243 m (3√2). This truss consists of 13 members, and 8 pin joints, therefore meeting the static determinacy criteria of m + r = 2j (16 = 16).
+A trapezoidal Pratt truss design was chosen based on the fact that it has a maximum allowable height of 3 m which helps minimize the chord forces while still keeping the internal diagonals in tension. Horizontal and vertical members have lengths of 3 m, while diagonal members have lengths of 4.243 m (3√2). This truss consists of 13 members, 3 support reactions, and 8 pin joints, therefore meeting the static determinacy criteria of m + r = 2j (16 = 16).
 
 ## Free-Body Diagram and Support Reactions
 
-![Overall truss free-body diagram](/assets/images/OverallFBD.png)
+![]({{ '/assets/images/OverallFBD.png' | relative_url }})
 
 Spreading the 15 kN pedestrian load uniformly along one 12 m truss gives:
 
@@ -43,7 +43,7 @@ Top joints F, G, and H carry none of the pedestrian load. Method of Joints was u
 
 ### Joint A
 
-![Free-body diagram of joint A](/assets/images/JointA.png)
+![]({{ '/assets/images/JointA.png' | relative_url }})
 
 $$\sum F_y = 0: \quad 7.5 - 1.875 + F_{AF}\sin(45) = 0 \rightarrow F_{AF} = -7.955\text{ kN}$$
 
@@ -51,7 +51,7 @@ $$\sum F_x = 0: \quad F_{AB} + (-7.955)\cos(45) = 0 \rightarrow F_{AB} = +5.625\
 
 ### Joint B
 
-![Free-body diagram of joint B](/assets/images/JointB.png)
+![]({{ '/assets/images/JointB.png' | relative_url }})
 
 $$\sum F_x = 0: \quad -5.625 + F_{BC} = 0 \rightarrow F_{BC} = +5.625\text{ kN}$$
 
@@ -59,7 +59,7 @@ $$\sum F_y = 0: \quad F_{BF} - 3.75 = 0 \rightarrow F_{BF} = +3.75\text{ kN}$$
 
 ### Joint F
 
-![Free-body diagram of joint F](/assets/images/JointF.png)
+![]({{ '/assets/images/JointF.png' | relative_url }})
 
 $$\sum F_y = 0: \quad -3.75 - (-7.955)\sin(45) - F_{FC}\sin(45) = 0 \rightarrow F_{FC} = +2.652\text{ kN}$$
 
@@ -67,7 +67,7 @@ $$\sum F_x = 0: \quad F_{FG} - (-7.955)\cos(45) + (2.652)\cos(45) = 0 \rightarro
 
 ### Joint G
 
-![Free-body diagram of joint G](/assets/images/JointG.png)
+![]({{ '/assets/images/JointG.png' | relative_url }})
 
 $$\sum F_y = 0: \quad -F_{CG} = 0 \rightarrow F_{CG} = 0\text{ kN}$$
 
@@ -86,7 +86,7 @@ By symmetry about the middle, the right-half forces are the same as the left hal
 
 ## Material, Cross-Section Selection, and Self-Weight Verification
 
-I chose to use Aluminum 6061 T6 ($$\rho = 2700\text{ kg/m}^3$$, $$E = 68.9\text{ GPa}$$, $$\sigma_y = 276\text{ MPa}$$) because of its good strength-to-weight ratio and availability/commonality. Hollow square cross-sections (70 mm x 70mm x 3 mm) were selected for all members, as this shape provides bending stiffness to resist Euler buckling.
+I chose to use Aluminum 6061 T6 ($$\rho = 2700\text{ kg/m}^3$$, $$E = 68.9\text{ GPa}$$, $$\sigma_y = 276\text{ MPa}$$) because of its good strength-to-weight ratio and availability/commonality. Hollow square cross-sections (70 mm x 70 mm x 3 mm) were selected for all members, as this shape provides bending stiffness to resist Euler buckling.
 
 Section properties (outer width 70 mm, inner width 64 mm):
 
@@ -135,7 +135,7 @@ Applying the same equations to all remaining members gives:
 
 ## Vertical Deflection Calculation
 
-The vertical displacement is greatest at the midspan joint C, which is determined using the unit-load method. In order to determine the sagging of joint C, 1 N is applied virtually downwards at C with all other actual loads being stripped away, and then the Method of Joints is performed once again to determine the virtual forces n of each member. The product of each members’ actual deformation and virtual force is summed up to yield the vertical deflection at C:
+The vertical displacement is greatest at the midspan joint C, which is determined using the unit-load method. In order to determine the sagging of joint C, 1 N is applied virtually downwards at C with all other actual loads being stripped away, and then the Method of Joints is performed once again to determine the virtual forces n of each member. The product of each member's actual deformation and virtual force is summed up to yield the vertical deflection at C:
 
 $$EA = (68.9 \times 10^9)(8.04 \times 10^{-4}) = 5.54 \times 10^7\text{ N}$$
 
@@ -186,4 +186,4 @@ To improve the design in a real-world build:
 
 - Add bracing on the top and bottom across the 2 m width to help decrease buckling in the more heavily loaded compression members.
 - Include a thermal expansion gap at the roller end so that the bridge can expand and contract safely with the large temperature changes in Ithaca.
-- Optimize total weight even more by having different member thicknesses instead of keeping every member uniform. Thinner sections would be used for lower-load members and thicker sections only on the highest-load bearing members.
+- Optimize total weight even more by having different member thicknesses instead of keeping every member uniform. Thinner sections would be used for lower-load members and thicker sections only on the highest-load members.
