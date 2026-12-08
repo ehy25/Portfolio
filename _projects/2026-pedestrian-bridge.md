@@ -2,6 +2,7 @@
 layout: project
 title: "Lightweight Pedestrian Bridge Design"
 description: "ENGRD 2020 Statics Portfolio Project"
+technologies: [Statics, Truss Design, Structural Analysis]
 image: /assets/images/TrussDiagram.png
 ---
 
@@ -45,38 +46,38 @@ Top joints F, G, and H carry none of the pedestrian load. Method of Joints was u
 
 ![]({{ '/assets/images/JointA.png' | relative_url }})
 
-$$\sum F_y = 0: \quad 7.5 - 1.875 + F_{AF}\sin(45) = 0 \rightarrow F_{AF} = -7.955\text{ kN}$$
+$$\sum F_y = 0: \ 7.5 - 1.875 + F_{AF}\sin(45) = 0 \rightarrow F_{AF} = -7.955\text{ kN}$$
 
-$$\sum F_x = 0: \quad F_{AB} + (-7.955)\cos(45) = 0 \rightarrow F_{AB} = +5.625\text{ kN}$$
+$$\sum F_x = 0: \ F_{AB} + (-7.955)\cos(45) = 0 \rightarrow F_{AB} = +5.625\text{ kN}$$
 
 ### Joint B
 
 ![]({{ '/assets/images/JointB.png' | relative_url }})
 
-$$\sum F_x = 0: \quad -5.625 + F_{BC} = 0 \rightarrow F_{BC} = +5.625\text{ kN}$$
+$$\sum F_x = 0: \ -5.625 + F_{BC} = 0 \rightarrow F_{BC} = +5.625\text{ kN}$$
 
-$$\sum F_y = 0: \quad F_{BF} - 3.75 = 0 \rightarrow F_{BF} = +3.75\text{ kN}$$
+$$\sum F_y = 0: \ F_{BF} - 3.75 = 0 \rightarrow F_{BF} = +3.75\text{ kN}$$
 
 ### Joint F
 
 ![]({{ '/assets/images/JointF.png' | relative_url }})
 
-$$\sum F_y = 0: \quad -3.75 - (-7.955)\sin(45) - F_{FC}\sin(45) = 0 \rightarrow F_{FC} = +2.652\text{ kN}$$
+$$\sum F_y = 0: \ -3.75 - (-7.955)\sin(45) - F_{FC}\sin(45) = 0 \rightarrow F_{FC} = +2.652\text{ kN}$$
 
-$$\sum F_x = 0: \quad F_{FG} - (-7.955)\cos(45) + (2.652)\cos(45) = 0 \rightarrow F_{FG} = -7.5\text{ kN}$$
+$$\sum F_x = 0: \ F_{FG} - (-7.955)\cos(45) + (2.652)\cos(45) = 0 \rightarrow F_{FG} = -7.5\text{ kN}$$
 
 ### Joint G
 
 ![]({{ '/assets/images/JointG.png' | relative_url }})
 
-$$\sum F_y = 0: \quad -F_{CG} = 0 \rightarrow F_{CG} = 0\text{ kN}$$
+$$\sum F_y = 0: \ -F_{CG} = 0 \rightarrow F_{CG} = 0\text{ kN}$$
 
-$$\sum F_x = 0: \quad -(-7.5) + F_{GH} = 0 \rightarrow F_{GH} = -7.5\text{ kN}$$
+$$\sum F_x = 0: \ -(-7.5) + F_{GH} = 0 \rightarrow F_{GH} = -7.5\text{ kN}$$
 
 By symmetry about the middle, the right-half forces are the same as the left half:
 
 | Member | L (m) | Force (kN) | State |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | AF, EH | 4.243 | -7.955 | C |
 | FG, GH | 3 | -7.5 | C |
 | AB, BC, CD, DE | 3 | +5.625 | T |
@@ -96,21 +97,23 @@ $$I = \frac{70^4 - 64^4}{12} = 6.027 \times 10^5\text{ mm}^4 = 6.027 \times 10^{
 
 Each member's weight is calculated from its volume and density and split equally between its two end joints:
 
-$$W_{3\text{ m}} = (2700)(8.04 \times 10^{-4})(3)(9.81) = 63.89\text{ N} \quad (31.94\text{ N per joint})$$
+$$W_{3\text{ m}} = (2700)(8.04 \times 10^{-4})(3)(9.81) = 63.89\text{ N} \text{ (31.94 N per joint)}$$
 
-$$W_{4.243\text{ m}} = (2700)(8.04 \times 10^{-4})(4.243)(9.81) = 90.35\text{ N} \quad (45.17\text{ N per joint})$$
+$$W_{4.243\text{ m}} = (2700)(8.04 \times 10^{-4})(4.243)(9.81) = 90.35\text{ N} \text{ (45.17 N per joint)}$$
 
 Adding each joint's weights to its pedestrian load gives the total loads and updated reactions (15 + 0.936 = 15.936 kN total per truss):
 
 | Joint | Load (kN) | Weight (kN) | Total (kN) |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | A, E | 1.875 | 0.077 | 1.952 |
 | B, D | 3.75 | 0.096 | 3.846 |
 | C | 3.75 | 0.186 | 3.936 |
 | F, H | 0 | 0.154 | 0.154 |
 | G | 0 | 0.096 | 0.096 |
 
-$$A_x = 0, \qquad A_y = E_y = \frac{15.936}{2} = 7.968\text{ kN}$$
+$$A_x = 0$$
+
+$$A_y = E_y = \frac{15.936}{2} = 7.968\text{ kN}$$
 
 Re-applying the same Method of Joints equations for joints A, B, F, and G with the updated reactions and forces gives the final member forces listed in the table in the next section.
 
@@ -125,7 +128,7 @@ $$P_{\text{cr}} = \frac{\pi^2 (68.9 \times 10^9)(6.027 \times 10^{-7})}{4.243^2}
 Applying the same equations to all remaining members gives:
 
 | Member | L (m) | Final Force F (kN) | Axial Stress (MPa) | Yield FOS | Buckling Load (kN) | Buckling FOS |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- | --- | --- |
 | AF, EH | 4.243 | -8.508 | -10.58 | 26.08 | 22.77 | 2.68 |
 | FG, GH | 3 | -8.032 | -9.99 | 27.63 | 45.54 | 5.67 |
 | AB, BC, CD, DE | 3 | +6.016 | +7.48 | 36.89 | N/A | N/A |
@@ -142,14 +145,14 @@ $$EA = (68.9 \times 10^9)(8.04 \times 10^{-4}) = 5.54 \times 10^7\text{ N}$$
 $$\delta_C = \sum \frac{n_i F_i L_i}{EA}$$
 
 | Member Group | Count | L (m) | Real Force F (kN) | Virtual Force n | Group Deflection (mm) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- | --- |
 | AB, BC, CD, DE | 4 | 3 | +6.016 | +0.5 | 0.65 |
 | FG, GH | 2 | 3 | -8.032 | -1 | 0.87 |
 | BF, DH | 2 | 3 | +3.846 | 0 | 0 |
 | CG | 1 | 3 | -0.096 | 0 | 0 |
 | AF, EH | 2 | 4.243 | -8.508 | -0.707 | 0.92 |
 | FC, HC | 2 | 4.243 | +2.851 | +0.707 | 0.31 |
-| Total | 13 | 43.971 | — | — | 2.75 |
+| Total | 13 | 43.971 | - | - | 2.75 |
 
 Midspan deflection is 2.75 mm, well below the 25 mm limit.
 
@@ -169,14 +172,14 @@ The same verification workflow (including updated self-weight) was run on two tu
 - Iteration 2 (70 mm x 70 mm x 3 mm): Stepping up to 70 mm x 70 mm x 3 mm increased the moment of inertia by 189.1% for a 42.6% mass increase, passing all requirements.
 
 | Metric | Iteration 1 (50 x 50 x 3 mm) | Iteration 2 (70 x 70 x 3 mm) | Limit |
-| :--- | :--- | :--- | :--- |
-| Area (mm²) | 564 | 804 | — |
-| Moment of inertia (mm⁴) | 2.085 x 10⁵ | 6.027 x 10⁵ | — |
+| --- | --- | --- | --- |
+| Area (mm²) | 564 | 804 | - |
+| Moment of inertia (mm⁴) | 2.085 x 10⁵ | 6.027 x 10⁵ | - |
 | Total mass (kg) | 133.9 | 190.9 | Minimize |
 | Min yield FOS | 18.66 | 26.08 | > 2 |
 | Min buckling FOS (at AF, EH) | 0.94 | 2.68 | > 2 |
 | Midspan deflection (mm) | 3.85 | 2.75 | < 25 |
-| Result | Fail | Pass | — |
+| Result | Fail | Pass | - |
 
 ## Final Verification and Recommendations
 
